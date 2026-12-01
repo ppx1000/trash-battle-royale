@@ -15,11 +15,25 @@ struct TestRunner {
         try networkEncodingDecoding()
         try interpolation()
         try await simulatedIntegrationRoundCanRestart()
+        try await emptyWorldResetsAfterLastPlayerLeaves()
         print("All Trash Battle Royale tests passed.")
     }
 
     static func expect(_ condition: @autoclosure () -> Bool, _ message: String) throws {
         if !condition() { throw TestFailure(message) }
+    }
+
+    static func emptyWorldResetsAfterLastPlayerLeaves() async throws {
+        let store = LocalWorldStore()
+        let profile = PlayerProfile(name: "Host")
+        _ = try await store.join(worldID: "classic", code: nil, profile: profile)
+        _ = await store.tick(deltaTime: 0.02, now: 0)
+        _ = await store.tick(deltaTime: 0.02, now: 4)
+        await store.leave(playerID: profile.id)
+        let empty = await store.snapshot(for: "classic")
+        try expect(empty?.phase == .waiting && empty?.players.isEmpty == true, "Empty world must return to lobby")
+        let returning = try await store.join(worldID: "classic", code: nil, profile: profile)
+        try expect(returning.status == .lobby, "Returning player must be able to play")
     }
 
     static func movementIsFrameRateIndependentAndClamped() throws {

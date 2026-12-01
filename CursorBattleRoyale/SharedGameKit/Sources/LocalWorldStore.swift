@@ -52,7 +52,13 @@ public actor LocalWorldStore {
 
     public func leave(playerID: UUID) {
         for id in worlds.keys {
-            worlds[id]?.players.removeValue(forKey: playerID)
+            guard var world = worlds[id] else { continue }
+            world.players.removeValue(forKey: playerID)
+            if !world.players.values.contains(where: { !$0.isBot }) {
+                world.players.removeAll()
+                GameEngine.resetToLobby(world: &world)
+            }
+            worlds[id] = world
         }
     }
 
