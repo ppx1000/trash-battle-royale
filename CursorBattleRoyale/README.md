@@ -50,6 +50,27 @@ erreichbaren macOS-Host mit TLS-WebSocket-Proxy. Trage dessen `wss://`-Adresse
 unter „Spielserver“ ein oder gib sie URL-kodiert als Parameter `server` an.
 Das Hosting der Webseite startet den Swift-Spielserver nicht.
 
+### Mac als Internet-Spielserver
+
+Im Hauptordner des Repositorys startet `node scripts/mac-server.mjs start`
+den Spielserver, die Browser-Seite und einen Cloudflare Quick Tunnel.
+Der ausgegebene Link ist die aktuelle Spieladresse. Klicke dort auf
+„Verbinden“ und wähle eine Welt. `node scripts/mac-server.mjs stop`
+beendet die Sitzung einschließlich des Tunnels.
+
+Die Einrichtung erwartet ein gebautes `GameServer`-Programm und das offizielle
+macOS-arm64-Programm `cloudflared` unter `.runtime/bin/`.
+Baue den Server mit `swift build --product GameServer` im Ordner
+`CursorBattleRoyale`. Lokale Programme, Protokolle und die aktuelle
+Tunneladresse liegen im ausgeschlossenen Ordner `.runtime/`.
+
+Der Mac bleibt während der laufenden Sitzung automatisch wach.
+Ausschalten, Abmelden, Zuklappen oder eine unterbrochene Internetverbindung
+können die Erreichbarkeit beenden. Nach einem Tunnel-Neustart kann sich
+der Link ändern. Es gibt keinen automatischen Start nach einem Neustart.
+Cloudflare Quick Tunnels sind für Testpartien gedacht und haben keine
+Verfügbarkeitsgarantie.
+
 ## macOS-App starten
 
 ```bash
