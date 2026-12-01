@@ -37,6 +37,19 @@ ws://0.0.0.0:8080
 
 Auf demselben Mac kann der Simulator weiter `ws://127.0.0.1:8080` verwenden. Auf einem echten iPhone/iPad muss als Serveradresse die LAN-IP oder eine öffentliche `wss://`-Adresse übergeben werden.
 
+## Browser-Version
+
+Der Browser-Client liegt unter `sites/trash-battle-royale/dist/` im Repository.
+Starte den Swift-Spielserver und öffne dort `index.html`. Für den lokalen
+Test ist `ws://127.0.0.1:8080` voreingestellt. Wähle nach dem Verbinden
+eine Welt. Maus oder Touch setzen das Bewegungsziel, Klick, Leertaste
+oder der Blitz-Button lösen einen Dash aus.
+
+Für Internet-Partien braucht der Swift-Spielserver einen dauerhaft
+erreichbaren macOS-Host mit TLS-WebSocket-Proxy. Trage dessen `wss://`-Adresse
+unter „Spielserver“ ein oder gib sie URL-kodiert als Parameter `server` an.
+Das Hosting der Webseite startet den Swift-Spielserver nicht.
+
 ## macOS-App starten
 
 ```bash

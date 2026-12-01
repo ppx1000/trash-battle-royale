@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161b19">
+  <title>Trash Battle Royale</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Trash <span>Battle Royale</span></h1>
+    <p id="status" role="status">Nicht verbunden</p>
+    <button id="leave" type="button" hidden>Verlassen</button>
+  </header>
+  <main>
+    <canvas id="arena" aria-label="Spielarena"></canvas>
+    <form id="connect">
+      <label for="server">Spielserver</label>
+      <div class="row">
+        <input id="server" type="url" placeholder="wss://…" required spellcheck="false" autocapitalize="off">
+        <button>Verbinden</button>
+      </div>
+      <div id="worlds" hidden>
+        <label for="world">Welt</label>
+        <div class="row">
+          <select id="world"></select>
+          <button type="button" id="join">Beitreten</button>
+        </div>
+        <label id="code-label" hidden>Raumcode <input id="code" autocomplete="off"></label>
+      </div>
+    </form>
+    <button id="dash" type="button" aria-label="Dash" title="Dash (Leertaste)" hidden>⚡</button>
+  </main>
+</body>
+</html>
