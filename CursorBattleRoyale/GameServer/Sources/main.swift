@@ -193,13 +193,14 @@ actor WebSocketGameServer {
         }
         let key = keyLine.components(separatedBy: ":").dropFirst().joined(separator: ":").trimmingCharacters(in: .whitespaces)
         let accept = websocketAccept(key)
-        let response = """
-        HTTP/1.1 101 Switching Protocols\r
-        Upgrade: websocket\r
-        Connection: Upgrade\r
-        Sec-WebSocket-Accept: \(accept)\r
-        \r
-        """
+        let response = [
+            "HTTP/1.1 101 Switching Protocols",
+            "Upgrade: websocket",
+            "Connection: Upgrade",
+            "Sec-WebSocket-Accept: \(accept)",
+            "",
+            ""
+        ].joined(separator: "\r\n")
         try await connection.sendAll(Data(response.utf8))
     }
 
